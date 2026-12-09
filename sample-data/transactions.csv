@@ -1,0 +1,14 @@
+Transaction_ID,Direction,Counterparty,Category,Description,Reference,Document_Date,Due_Date,Expected_Cash_Date,Amount,Currency,Certainty,Status,Notes
+TX-001,Inflow,Demo Client A,Project revenue,Software development project,INV-001,2026-12-01,2026-12-28,2027-01-20,15000.00,EUR,Confirmed,Active,Partial settlement and overdue balance
+TX-002,Inflow,Demo Client B,Recurring service revenue,Technology services,INV-002,2026-12-20,2027-01-31,2027-02-05,12000.00,EUR,Confirmed,Active,Confirmed customer receipt
+TX-003,Inflow,Demo Client C,Project revenue,Digital transformation project,INV-003,2026-12-22,2027-02-15,2027-02-15,10000.00,EUR,Confirmed,Active,Confirmed project revenue
+TX-004,Inflow,Demo Client D,Project revenue,Expected project milestone,EST-001,,,2027-03-15,8500.00,EUR,Estimated,Active,Estimated future revenue
+TX-005,Outflow,Demo Supplier A,Technical suppliers,December development services,SUP-001,2026-12-31,2027-01-05,2027-01-05,14000.00,EUR,Confirmed,Active,Technical supplier payment
+TX-006,Outflow,Demo Supplier B,Technical suppliers,Engineering services,SUP-002,2026-12-31,2027-01-08,2027-01-08,12000.00,EUR,Confirmed,Active,Technical supplier payment
+TX-007,Outflow,Demo Personnel,Personnel costs,January personnel costs,EST-002,,,2027-01-10,12000.00,EUR,Estimated,Active,Planned personnel expenditure
+TX-008,Outflow,Demo Cloud Provider,Cloud infrastructure,Cloud hosting services,SUP-003,2026-12-31,2027-01-12,2027-01-12,3000.00,EUR,Confirmed,Active,Infrastructure expenditure
+TX-009,Outflow,Demo Software Provider,Software subscriptions,Software licences,SUP-004,2026-12-31,2027-01-15,2027-01-15,1800.00,EUR,Confirmed,Active,Recurring software costs
+TX-010,Outflow,Demo Office Provider,Office and operating expenses,Office rent and services,SUP-005,2026-12-31,2027-01-05,2027-01-05,3500.00,EUR,Confirmed,Active,Office operating costs
+TX-011,Outflow,Demo Professional Advisor,Professional services,Accounting and advisory services,SUP-006,2026-12-31,2027-02-10,2027-02-10,3000.00,EUR,Confirmed,Active,Professional fees
+TX-012,Outflow,Demo Other Supplier,Other payments,General operating expenses,EST-003,,,2027-03-05,2500.00,EUR,Estimated,Active,Estimated operating costs
+TX-013,Outflow,Demo Cancelled Supplier,Professional services,Cancelled consulting assignment,CAN-001,2026-12-15,2027-01-15,2027-01-15,5000.00,EUR,Confirmed,Cancelled,Excluded from forecast
