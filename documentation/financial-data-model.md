@@ -47,6 +47,7 @@ The model is designed to ensure data consistency, traceability, maintainability 
 | Settlement Amount | Decimal | Amount received or paid |
 | Settlement Date | Date | Date of payment or collection |
 | Bank Value Date | Date | Date funds become available or leave the bank |
+| Expected Bank Settlement Date | Date | Expected date of bank credit or debit for pending settlements |
 | Bank Account | Text | Associated bank account |
 | Settlement Status | Enumeration | Pending Bank Settlement or Bank Settled |
 | Reference | Text | Supporting payment reference |
