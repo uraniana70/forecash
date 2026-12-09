@@ -1,0 +1,3 @@
+Settlement_ID,Transaction_ID,Settlement_Amount,Settlement_Date,Bank_Value_Date,Expected_Bank_Settlement_Date,Bank_Account,Settlement_Status,Reference
+SET-001,TX-001,3000.00,2026-12-15,2026-12-16,,BANK-001,Bank Settled,PAY-001
+SET-002,TX-001,4500.00,2026-12-30,,2027-01-18,BANK-001,Pending Bank Settlement,PAY-002
