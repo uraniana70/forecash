@@ -1,1 +1,0 @@
-# FORECASH — Synthetic Financial Dataset
