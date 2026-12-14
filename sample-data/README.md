@@ -1,7 +1,8 @@
 # FORECASH — Synthetic Financial Dataset
+
 ## 1. Demonstration Context
 
-The Forecash demonstration uses an entirely fictional
+The FORECASH demonstration uses an entirely fictional
 early-stage technology company, referred to as NOVA.
 
 All financial amounts, transactions, counterparties,
@@ -26,14 +27,21 @@ No confidential company data is included.
 
 ## 3. Dataset Structure
 
-The demonstration dataset will include:
+The synthetic financial dataset consists of three
+structured CSV files.
 
-- transactions.csv
-- settlements.csv
-- bank-balances.csv
+| File | Description |
+| --- | --- |
+| [bank-balances.csv](bank-balances.csv) | Opening liquidity across fictional bank accounts |
+| [transactions.csv](transactions.csv) | Confirmed, estimated and cancelled financial commitments |
+| [settlements.csv](settlements.csv) | Historical and pending bank settlements |
 
-These files will provide the synthetic input data
-for the Forecash demonstration workbook.
+These files provide the reference input data for
+the FORECASH demonstration workbook.
+
+The corresponding data is already included in the
+Excel model. Automated CSV import is not implemented
+in the current version.
 
 ## 4. Demonstration Scenarios
 
@@ -51,16 +59,23 @@ for the Forecash demonstration workbook.
 
 ## 5. Data Integrity
 
-All synthetic records must comply with the
-financial data model and calculation rules.
+The dataset follows the financial data model
+and calculation rules defined in the project
+documentation.
 
-Historical settlements must not be counted twice.
+Key data integrity principles include:
 
-Outstanding receivables and pending bank settlements
-must remain separately identifiable.
+- Unique transaction and settlement identifiers
+- Traceable relationships between financial records
+- Prevention of duplicate cash flow recognition
+- Separation of outstanding receivables and
+  pending bank settlements
+- Exclusion of cancelled financial commitments
+- Reconciliation of opening and projected liquidity
 
-The dataset will be reconciled against the
-demonstration workbook and expected test results.
+Initial functional testing has been completed.
+Final regression testing of the redesigned executive
+workbook remains pending.
 
 ## 6. Confidentiality
 
@@ -71,16 +86,29 @@ It does not reproduce actual company transactions,
 customer information, supplier information or
 confidential financial records.
 
+NOVA and all counterparties are fictional.
+
 ## 7. Implementation Status
 
-Synthetic dataset specification.
+**Version 1.0 — Synthetic Demonstration Dataset**
 
-Individual data files and reconciliation results
-will be added during implementation and testing.
+- Synthetic financial records created
+- Structured CSV files available
+- Demonstration scenarios defined
+- Reference data incorporated into the Excel model
+- Initial functional testing completed
+
+## 8. Related Documentation
+
+- [Financial Data Model](../documentation/financial-data-model.md)
+- [Calculation Engine](../documentation/calculation-engine.md)
+- [Testing and Validation Report](../documentation/testing-validation-report.md)
+- [Executive Working Model](../model/README.md)
+- [Professional Case Study](../documentation/professional-case-study.md)
 
 ---
 
-**Business Design & Data Architecture:**
+**Business Design & Data Architecture:**  
 Maria Grazia D'Ascanio
 
 **Development Approach:** Human-led, AI-assisted
