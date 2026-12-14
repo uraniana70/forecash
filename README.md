@@ -14,6 +14,13 @@ Forecash is a financial operations and cash flow forecasting system designed to 
 
 Inspired by a real-world operational challenge within a technology startup, this project demonstrates how business analysis, information architecture, financial workflows and AI-assisted development can be combined into a practical management decision-support solution.
 
+## Executive Dashboard
+
+![FORECASH Executive Dashboard](assets/forecash-dashboard.png)
+
+*90-day cash flow forecast, liquidity risk monitoring and financial decision support. All data are synthetic.*
+
+
 ## Business Challenge
 
 Early-stage companies often face fragmented financial information, limited visibility into future cash flows and difficulties in monitoring outstanding financial commitments.
