@@ -2,49 +2,75 @@
 
 ## 1. Purpose
 
-The calculation engine transforms validated financial data into transparent, reproducible cash flow projections and management indicators.
+The calculation engine transforms structured financial
+data into transparent, reproducible cash flow projections
+and management indicators.
 
-It separates financial commitments, actual settlements and available bank liquidity to prevent duplicate recognition and misleading financial projections.
+It separates financial commitments, actual settlements
+and available bank liquidity to prevent duplicate
+recognition and misleading financial projections.
+
+The current implementation uses deterministic Excel
+formulas within a functional proof of concept.
 
 ## 2. Calculation Parameters
 
 | Parameter | Description |
 | --- | --- |
-| Reference Date | Date of the verified opening bank balance |
+| Reference Date | Date of the opening bank balances |
 | Reporting Date | Date of the financial assessment |
 | Forecast End Date | End of the projection period |
-| Reporting Currency | EUR for the initial demonstration |
+| Reporting Currency | EUR |
 | Minimum Cash Threshold | Management-defined liquidity threshold |
+| Include Estimated Transactions | Scenario control for estimated commitments |
+
+The demonstration covers a fixed 90-day forecast period.
+
+The inclusion of estimated transactions can be enabled
+or disabled through the Parameters worksheet.
 
 ## 3. Opening Liquidity
 
-Opening Liquidity = Sum of Verified Opening Bank Balances
+```text
+Opening Liquidity = Sum of Opening Bank Balances
+```
 
 All opening balances must refer to the same reference date.
 
-Bank movements already included in the opening balance must not be recognised again.
+Bank movements already included in the opening balance
+must not be recognised again.
 
 ## 4. Outstanding Commitments
 
-Settled Amount = Sum of Valid Settlements
+```text
+Settled Amount = Sum of Associated Settlements
 
 Outstanding Amount = Transaction Amount - Settled Amount
+```
 
-Settlements include both completed bank settlements and valid payments awaiting bank settlement.
+Settlements include both completed bank settlements
+and payments awaiting bank settlement.
 
 Partial payments reduce the outstanding commitment.
 
-Cancelled commitments are excluded from future projections, but historical bank movements remain recorded.
+Cancelled commitments are excluded from future
+outstanding commitment projections.
+
+Historical bank movements remain part of the
+financial record.
 
 ## 5. Pending Bank Settlements
 
-Pending Bank Settlement = Sum of Valid Settlements Not Yet Credited or Debited
+Pending bank settlements represent amounts already
+collected or paid but not yet effectively credited
+or debited through a bank account.
 
-Pending settlements are projected separately using their expected bank settlement dates.
+They are projected separately using their expected
+bank settlement dates.
 
-They must not be recognised as available bank liquidity before the actual bank settlement occurs.
-
-This rule prevents double counting between outstanding commitments and funds already collected through external payment platforms.
+This distinction prevents duplicate recognition
+between outstanding commitments and funds awaiting
+bank settlement.
 
 ## 6. Cash Flow Direction
 
@@ -53,48 +79,72 @@ This rule prevents double counting between outstanding commitments and funds alr
 | Inflow | Positive |
 | Outflow | Negative |
 
-All source amounts are recorded as positive values.
+Source transaction and settlement amounts are
+represented as positive values.
 
-The calculation engine applies the appropriate financial sign according to transaction direction.
+The calculation engine applies the appropriate
+financial sign according to transaction direction.
 
 ## 7. Cash Flow Recognition Rules
 
 | Movement Type | Forecast Treatment |
 | --- | --- |
 | Historical bank movement included in opening balance | Excluded |
-| Actual bank movement after reference date | Included once |
+| Subsequent bank-settled movement | Recognised according to its bank value date |
 | Outstanding confirmed commitment | Included on expected cash date |
-| Outstanding estimated commitment | Included as an estimate |
+| Outstanding estimated commitment | Included when estimated transactions are enabled |
 | Pending bank settlement | Included on expected bank settlement date |
 | Cancelled outstanding commitment | Excluded |
-| Invalid or duplicate record | Flagged for review |
+| Invalid or inconsistent record | Subject to validation and operational review |
 
-Missing or outdated forecast dates must be flagged for review rather than silently excluded or automatically assigned arbitrary dates.
+Missing or outdated forecast dates require
+operational review.
+
+The current proof of concept does not implement
+a comprehensive automated exception management
+system.
 
 ## 8. Running Cash Balance
 
-Projected Balance = Previous Balance + Signed Cash Movements
+For the first forecast day:
 
-For the first calculation period:
+```text
+Projected Balance =
+Opening Liquidity + Signed Cash Movements
+```
 
-Projected Balance = Opening Liquidity + Signed Cash Movements
+For subsequent forecast days:
 
-Cash movements are aggregated by date and processed chronologically.
+```text
+Projected Balance =
+Previous Day Balance + Daily Signed Cash Movements
+```
 
-Actual movements and projected movements remain separately identifiable.
+Cash movements are aggregated by date and
+processed chronologically.
+
+The resulting daily balances provide the basis
+for liquidity monitoring and management reporting.
 
 ## 9. Liquidity Risk Indicators
 
 | Indicator | Calculation |
 | --- | --- |
-| Current Bank Liquidity | Opening balance plus subsequent actual bank movements through reporting date |
+| Opening Bank Liquidity | Sum of opening bank balances |
 | Projected Closing Balance | Balance at the forecast end date |
-| Minimum Projected Balance | Lowest projected balance within the forecast period |
-| Liquidity Shortfall | Maximum of zero and the negative projected balance |
-| Threshold Breach | Projected balance below management-defined threshold |
-| First Risk Date | Earliest date of a projected threshold breach |
-| Outstanding Receivables | Sum of active unpaid customer commitments |
-| Outstanding Payables | Sum of active unpaid supplier commitments |
+| Minimum Projected Balance | Lowest projected daily balance |
+| Days Below Zero | Number of days with negative projected liquidity |
+| Days Below Threshold | Number of days below the minimum cash threshold |
+| Outstanding Receivables | Outstanding active inflow commitments within the selected scenario |
+| Outstanding Payables | Outstanding active outflow commitments within the selected scenario |
+| Pending Bank Settlements | Amounts awaiting effective bank settlement |
+
+A negative projected balance indicates a potential
+liquidity shortfall.
+
+A balance below the management-defined threshold
+indicates a potential liquidity risk even when
+available funds remain positive.
 
 ## 10. Overdue Commitments
 
@@ -104,74 +154,178 @@ A commitment is classified as overdue when:
 - Its outstanding amount is greater than zero.
 - Its status is active.
 
-Overdue commitments remain visible until resolved.
+The contractual due date and the expected cash date
+serve different purposes.
 
-An updated expected cash date must be provided for forecasting purposes.
+The due date identifies the contractual obligation,
+while the expected cash date supports realistic
+cash flow forecasting.
+
+Overdue commitments require operational review
+and, where appropriate, an updated expected cash date.
 
 ## 11. Calculation Workflow
 
 ```mermaid
 flowchart TD
-    A[Financial Input Data] --> B[Validation]
-    B --> C{Valid Record?}
-    C -->|No| D[Exception Report]
-    C -->|Yes| E[Calculate Outstanding Amounts]
-    E --> F[Identify Pending Settlements]
-    F --> G[Generate Signed Cash Movements]
-    G --> H[Aggregate Movements by Date]
-    H --> I[Calculate Running Balance]
-    I --> J[Evaluate Liquidity Risks]
-    J --> K[Management Dashboard]
+    A[Financial Input Data] --> B[Calculate Outstanding Amounts]
+    B --> C[Identify Pending Bank Settlements]
+    C --> D[Apply Status and Scenario Rules]
+    D --> E[Generate Signed Cash Movements]
+    E --> F[Aggregate Movements by Date]
+    F --> G[Calculate Running Cash Balance]
+    G --> H[Evaluate Liquidity Risks]
+    H --> I[Executive Dashboard]
+    A --> J[Data Validation Controls]
+    G --> J
+    J --> K[Reconciliation and Validation Results]
+    K --> I
 ```
+
+The workflow separates financial calculations
+from validation and reconciliation controls.
+
+Validation results support human review and do
+not represent an automatic approval mechanism.
 
 ## 12. Exception Management
 
-The calculation engine must identify and flag:
+The intended exception management framework
+includes the identification of:
 
 - Duplicate transaction identifiers
 - Duplicate settlement identifiers
 - Missing mandatory information
 - Invalid financial amounts
 - Settlements exceeding transaction amounts
-- Settlements without a valid transaction reference
+- Unknown transaction references
 - Missing expected cash dates
 - Overdue commitments requiring review
 - Unsupported currencies
 - Inconsistent settlement information
 
-Unresolved exceptions must remain visible to the user.
+These requirements define the broader business
+control framework.
 
-Reports containing unresolved material exceptions must be identified as incomplete.
+Not all exception types are automatically detected
+in the current spreadsheet implementation.
 
-## 13. Reconciliation Controls
+## 13. Implemented Validation Controls
 
-The following controls support calculation integrity:
+The Validation worksheet provides six controls.
 
-- Opening liquidity plus recognised cash movements must equal the closing balance.
-- Outstanding commitments and settlements must reconcile with original transaction amounts.
-- Pending bank settlements must not be counted as both outstanding commitments and available bank liquidity.
-- Dashboard totals must reconcile with underlying forecast data.
-- Invalid records must be identifiable and traceable.
+| Control | Purpose |
+| --- | --- |
+| Cash Reconciliation | Verify consistency between opening liquidity, recognised movements and closing liquidity |
+| Overallocated Transactions | Detect settlements exceeding original transaction amounts |
+| Unknown Settlement Transaction | Identify settlement records without a corresponding transaction |
+| Cancelled Forecast Amounts | Verify exclusion of cancelled outstanding commitments |
+| Horizon Length Mismatch | Verify consistency of the forecast period |
+| Opening Bank Date Mismatch | Verify consistency of opening balance reference dates |
 
-## 14. AI-Assisted Development
+Validation results are summarised through a
+PASS or FAIL indicator.
 
-AI supports formula design, logic refinement, documentation and test scenario generation.
+A PASS result confirms that the implemented
+controls have passed. It does not constitute
+a comprehensive financial audit.
 
-The financial calculation engine itself uses deterministic rules.
+## 14. Baseline Demonstration
 
-AI does not independently generate financial predictions or make financial decisions.
+The synthetic NOVA dataset illustrates the
+calculation engine under the default scenario,
+including estimated transactions.
 
-Human oversight remains essential for data quality, assumptions and operational validation.
+| Indicator | Baseline Result |
+| --- | ---: |
+| Opening Bank Liquidity | EUR 42,500 |
+| Outstanding Receivables | EUR 38,000 |
+| Pending Incoming Bank Settlements | EUR 4,500 |
+| Outstanding Payables | EUR 51,800 |
+| Projected Closing Balance | EUR 33,200 |
+| Minimum Projected Balance | EUR -3,800 |
+| Days Below Zero | 6 |
+| Minimum Cash Threshold | EUR 10,000 |
+| Days Below Threshold | 26 |
 
-## 15. Implementation Status
+### Closing Balance Reconciliation
 
-Proposed calculation specification.
+```text
+  42,500  Opening Bank Liquidity
++ 38,000  Outstanding Receivables
++  4,500  Pending Incoming Bank Settlements
+- 51,800  Outstanding Payables
+------------------------------------------
+  33,200  Projected Closing Balance
+```
 
-The calculation rules will be implemented in the demonstration workbook and verified against documented test scenarios using entirely synthetic data.
+The demonstration illustrates why a positive
+projected closing balance does not necessarily
+indicate adequate liquidity throughout the
+forecast period.
+
+Temporary cash shortfalls may occur before
+expected customer receipts become available.
+
+## 15. AI-Assisted Development
+
+AI supports formula design, business logic
+refinement, documentation and test scenario
+generation.
+
+The financial calculation engine itself uses
+deterministic rules.
+
+AI does not independently generate financial
+predictions or make financial decisions.
+
+Human oversight remains essential for data
+quality, assumptions, interpretation and
+operational validation.
+
+## 16. Implementation Status
+
+**Version 1.0 — Functional Proof of Concept**
+
+- Deterministic calculation engine implemented
+- Outstanding commitment calculations implemented
+- Partial settlement logic implemented
+- Pending bank settlement logic implemented
+- Daily cash flow forecasting operational
+- Estimated transaction scenario control implemented
+- Liquidity risk indicators implemented
+- Six validation controls implemented
+- Initial functional testing completed
+- Final regression testing pending
+
+## 17. Known Limitations
+
+- Fixed 90-day forecasting horizon
+- Single-currency processing (EUR)
+- Manual data entry and updates
+- Limited automated exception detection
+- No automated bank reconciliation
+- No external accounting system integration
+- Spreadsheet-based proof of concept
+
+The model supports financial operations and
+management decision-making but does not replace
+statutory accounting or professional financial
+services.
+
+## 18. Related Documentation
+
+- [System Architecture](../architecture/system-architecture.md)
+- [Financial Data Model](financial-data-model.md)
+- [Business Requirements](business-requirements.md)
+- [Testing and Validation Report](testing-validation-report.md)
+- [Synthetic Sample Data](../sample-data/README.md)
+- [Executive Working Model](../model/README.md)
+- [Professional Case Study](professional-case-study.md)
 
 ---
 
-**Business Logic & Functional Design:**
+**Business Logic & Functional Design:**  
 Maria Grazia D'Ascanio
 
 **Development Approach:** Human-led, AI-assisted
