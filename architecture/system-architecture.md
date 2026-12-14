@@ -2,29 +2,40 @@
 
 ## 1. Architectural Overview
 
-Forecash is designed as a modular financial operations system that transforms fragmented financial information into structured cash flow forecasts and management insights.
+FORECASH is a modular financial operations system
+that transforms fragmented financial information
+into structured cash flow forecasts and management
+insights.
 
-The architecture separates data input, business rules, calculation logic and reporting outputs to improve maintainability, transparency and scalability.
+The architecture separates data input, business rules,
+calculation logic and reporting outputs to improve
+maintainability, transparency and scalability.
+
+The current implementation is a spreadsheet-based
+functional proof of concept.
 
 ## 2. System Architecture Diagram
 
 ```mermaid
 flowchart TD
-    A[Bank Balances] --> D[Centralised Transactions]
-    B[Open Invoices] --> D
-    C[Financial Commitments] --> D
+    A[Opening Bank Balances] --> E[Financial Data Layer]
+    B[Transaction Register] --> E
+    C[Settlement Register] --> E
+    D[Financial Parameters] --> E
 
-    D --> E[Data Validation]
-    E --> F[Business Rules]
-    F --> G[Calculation Engine]
+    E --> F[Validation and Business Rules]
+    F --> G[Deterministic Calculation Engine]
 
-    G --> H[Cash Flow Forecast]
-    G --> I[Management Dashboard]
-    G --> J[Outstanding Balances]
+    G --> H[Daily Cash Flow Forecast]
+    G --> I[Outstanding Balances]
+    G --> J[Liquidity Risk Indicators]
 
-    H --> K[Management Decision Support]
+    H --> K[Executive Dashboard]
     I --> K
     J --> K
+
+    K --> L[Management Decision Support]
+    G --> M[Reconciliation and Validation Controls]
 ```
 
 ## 3. Architectural Layers
@@ -37,80 +48,168 @@ flowchart TD
 - Expected receipts
 - Scheduled payments
 - Estimated financial commitments
+- Historical and pending bank settlements
 
 ### Layer 2 — Centralised Data Input
 
-A structured transaction register serves as the central input layer.
+Structured financial registers provide the central
+input layer.
 
-Each transaction is classified according to its direction, category, amount, expected date, payment status and settlement information.
+The transaction register classifies financial
+commitments according to direction, category,
+amount, expected cash date, certainty and status.
+
+The settlement register records partial and complete
+settlements, distinguishing payment collection
+from effective bank settlement.
+
+Financial parameters define the reporting date,
+forecast horizon, minimum cash threshold and
+inclusion of estimated transactions.
 
 ### Layer 3 — Validation and Business Rules
 
-The system is designed to:
+The model applies business rules and validation
+controls to:
 
-- Validate mandatory information
-- Distinguish actual, expected and estimated movements
+- Distinguish confirmed and estimated movements
 - Identify overdue financial commitments
 - Prevent duplicate cash flow recognition
-- Distinguish payment collection from bank settlement
-- Exclude cancelled or irrelevant transactions
+- Distinguish outstanding balances from pending
+  bank settlements
+- Exclude cancelled transactions
+- Detect settlement overallocation
+- Identify unknown transaction references
+- Verify forecast and opening balance consistency
 
 ### Layer 4 — Calculation Engine
 
-The calculation engine processes validated financial information to generate:
+The deterministic calculation engine processes
+financial inputs to generate:
 
-- Chronological cash flow projections
+- Daily cash flow projections
 - Running cash balances
 - Expected receipts and payments
 - Outstanding receivables and payables
-- Potential liquidity shortfalls
+- Pending bank settlements
+- Projected closing liquidity
+- Minimum projected cash balance
+- Liquidity threshold breaches
 
 ### Layer 5 — Reporting and Decision Support
 
-The reporting layer translates financial data into actionable management information through:
+The reporting layer translates financial data
+into management information through:
 
-- Cash flow forecasts
-- Management dashboards
-- Outstanding balance reports
-- Liquidity indicators
-- Financial risk alerts
+- Executive Dashboard
+- Daily cash flow forecast
+- Financial exposure indicators
+- Liquidity risk indicators
+- Reconciliation and validation results
 
-## 4. Design Principles
+## 4. Physical Implementation
+
+The Excel workbook implements the functional
+architecture through seven interconnected worksheets.
+
+| Worksheet | Function |
+| --- | --- |
+| Dashboard | Executive reporting and liquidity monitoring |
+| Parameters | Forecast configuration and scenario controls |
+| Bank Balances | Opening liquidity |
+| Transactions | Financial commitment register |
+| Settlements | Payment and bank settlement register |
+| Cash Flow Forecast | Daily projections and running balances |
+| Validation | Data integrity and reconciliation controls |
+
+The workbook uses Excel formulas to connect
+financial inputs, calculations and reporting outputs.
+
+## 5. Design Principles
 
 | Principle | Purpose |
 | --- | --- |
 | Centralised input | Reduce fragmented information |
 | Modularity | Separate data, logic and reporting |
 | Traceability | Maintain transparent calculation logic |
-| Automation | Reduce repetitive manual processing |
+| Automation | Reduce repetitive manual calculations |
 | Data integrity | Improve consistency and reliability |
 | Usability | Support non-technical business users |
 | Confidentiality | Protect sensitive financial information |
+| Deterministic logic | Ensure reproducible financial calculations |
 
-## 5. AI-Assisted Development
+## 6. AI-Assisted Development
 
-Artificial intelligence supports the development process through requirements refinement, formula generation, workflow optimisation, documentation and test scenario design.
+Artificial intelligence supports the development
+process through requirements refinement, formula
+generation, workflow optimisation, documentation
+and test scenario design.
 
-Business requirements, operational decisions and validation remain under human responsibility.
+Business requirements, operational decisions and
+validation remain under human responsibility.
 
-The forecasting engine is intended to use transparent, deterministic financial calculations rather than AI-generated financial predictions.
+The forecasting engine uses transparent,
+deterministic financial calculations rather than
+AI-generated financial predictions.
 
-## 6. Scope and Limitations
+## 7. Scope and Limitations
 
-Forecash is a financial operations and management decision-support tool.
+FORECASH is a financial operations and management
+decision-support tool.
 
-It is not intended to replace statutory accounting systems, professional accounting services or regulated financial advice.
+It is not intended to replace statutory accounting
+systems, professional accounting services or
+regulated financial advice.
 
-The demonstration model will use entirely synthetic data.
+The demonstration model uses entirely synthetic
+financial data.
 
-## 7. Implementation Status
+Current implementation limitations include:
 
-Proposed functional architecture.
+- Spreadsheet-based architecture
+- Fixed 90-day forecast horizon
+- Single-currency processing (EUR)
+- Manual data entry and updates
+- No automated external system integration
 
-Implementation, formula validation and functional testing will be documented as the project progresses.
+## 8. Implementation Status
+
+**Version 1.0 — Functional Proof of Concept**
+
+- Functional architecture implemented
+- Financial registers implemented
+- Deterministic calculation engine operational
+- Executive Dashboard implemented
+- Validation controls implemented
+- Initial functional testing completed
+- GitHub download and dashboard display verified
+- Final regression testing pending
+
+## 9. Future Development Opportunities
+
+- Database-backed financial information management
+- Automated data ingestion
+- Accounting and banking system integration
+- Multi-currency support
+- Configurable forecast horizons
+- Advanced scenario management
+- Web-based reporting interface
+
+These opportunities represent potential future
+extensions, not currently implemented features.
+
+## 10. Related Documentation
+
+- [Business Requirements](../documentation/business-requirements.md)
+- [Financial Data Model](../documentation/financial-data-model.md)
+- [Calculation Engine](../documentation/calculation-engine.md)
+- [Testing and Validation Report](../documentation/testing-validation-report.md)
+- [Executive Working Model](../model/README.md)
+- [Professional Case Study](../documentation/professional-case-study.md)
 
 ---
 
-**Functional Architecture & Business Design:** Maria Grazia D'Ascanio
+**Functional Architecture & Business Design:**  
+Maria Grazia D'Ascanio
 
 **Development Approach:** Human-led, AI-assisted
