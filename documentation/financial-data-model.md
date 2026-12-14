@@ -2,9 +2,17 @@
 
 ## 1. Purpose
 
-The financial data model defines the information structure required to support cash flow forecasting, financial monitoring and management decision-making.
+The financial data model defines the information
+structure required to support cash flow forecasting,
+financial monitoring and management decision-making.
 
-The model is designed to ensure data consistency, traceability, maintainability and transparent financial calculations.
+The model is designed to ensure data consistency,
+traceability, maintainability and transparent
+financial calculations.
+
+The current implementation uses structured financial
+registers within an Excel-based functional proof
+of concept.
 
 ## 2. Core Data Entities
 
@@ -12,12 +20,16 @@ The model is designed to ensure data consistency, traceability, maintainability 
 | --- | --- |
 | Transactions | Central register of financial commitments |
 | Settlements | Actual payments, receipts and partial settlements |
-| Bank Balances | Verified opening liquidity positions |
+| Bank Balances | Opening liquidity positions |
 | Counterparties | Customers and suppliers |
 | Categories | Classification of financial movements |
 | Forecast | Calculated future cash positions |
 | Outstanding Balances | Unsettled financial commitments |
 | Management Dashboard | Aggregated financial indicators |
+
+Counterparties and categories are represented as
+attributes within the transaction register in the
+current spreadsheet implementation.
 
 ## 3. Transaction Data Dictionary
 
@@ -47,12 +59,13 @@ The model is designed to ensure data consistency, traceability, maintainability 
 | Settlement Amount | Decimal | Amount received or paid |
 | Settlement Date | Date | Date of payment or collection |
 | Bank Value Date | Date | Date funds become available or leave the bank |
-| Expected Bank Settlement Date | Date | Expected date of bank credit or debit for pending settlements |
+| Expected Bank Settlement Date | Date | Expected bank credit or debit date for pending settlements |
 | Bank Account | Text | Associated bank account |
 | Settlement Status | Enumeration | Pending Bank Settlement or Bank Settled |
 | Reference | Text | Supporting payment reference |
 
-Multiple settlements may be associated with a single transaction to support partial payments.
+Multiple settlements may be associated with a
+single transaction to support partial payments.
 
 ## 5. Bank Balance Data Dictionary
 
@@ -62,7 +75,7 @@ Multiple settlements may be associated with a single transaction to support part
 | Account Name | Text | Bank account description |
 | Currency | Text | Account currency |
 | Reference Date | Date | Opening balance reference date |
-| Opening Balance | Decimal | Verified available balance |
+| Opening Balance | Decimal | Available balance at the reference date |
 
 ## 6. Financial Categories
 
@@ -87,13 +100,14 @@ Multiple settlements may be associated with a single transaction to support part
 
 ## 7. Derived Financial Fields
 
-The following values are calculated rather than entered manually:
+The financial model distinguishes manually entered
+information from calculated financial values.
 
 | Field | Calculation Logic |
 | --- | --- |
 | Settled Amount | Sum of valid associated settlements |
 | Outstanding Amount | Transaction Amount minus Settled Amount |
-| Pending Bank Settlement | Collected funds not yet credited to the bank |
+| Pending Bank Settlement | Funds awaiting effective bank settlement |
 | Overdue Amount | Outstanding amount past its due date |
 | Signed Cash Movement | Positive inflow or negative outflow |
 | Projected Balance | Opening balance plus cumulative cash movements |
@@ -110,13 +124,22 @@ flowchart TD
     E -->|No| F[Partially Settled]
     E -->|Yes| G[Fully Settled]
     F --> H[Remaining Outstanding Amount]
-    G --> I{Bank Settlement Complete?}
+    F --> I{Bank Settlement Complete?}
+    G --> I
     I -->|No| J[Pending Bank Settlement]
     I -->|Yes| K[Bank Settled]
     B -->|Cancellation| L[Cancelled]
 ```
 
-## 9. Data Relationships
+The lifecycle distinguishes the settlement of a
+financial commitment from the effective movement
+of funds through a bank account.
+
+A partially settled transaction may therefore
+contain both an outstanding amount and a pending
+bank settlement.
+
+## 9. Logical Data Relationships
 
 ```mermaid
 erDiagram
@@ -127,7 +150,16 @@ erDiagram
     BANK_ACCOUNT ||--o{ BANK_BALANCE : maintains
 ```
 
-## 10. Data Validation Rules
+The diagram represents the conceptual relationships
+between financial entities.
+
+The current Excel implementation uses structured
+worksheets and reference identifiers rather than
+a relational database.
+
+## 10. Data Governance and Validation Rules
+
+### Data Integrity Requirements
 
 - Transaction and settlement identifiers must be unique.
 - Every settlement must reference an existing transaction.
@@ -138,24 +170,82 @@ erDiagram
 - Historical bank movements must not be counted twice.
 - Funds pending bank settlement must not be included in available bank liquidity.
 - Partial settlements must reduce outstanding commitments.
-- Mandatory fields must be validated before calculation.
+- Mandatory fields must be reviewed before calculation.
 - Invalid records must be flagged for review.
+
+### Implemented Validation Controls
+
+The current workbook includes controls covering:
+
+- Cash flow reconciliation
+- Overallocated transactions
+- Unknown settlement transaction references
+- Cancelled transaction forecast amounts
+- Forecast horizon consistency
+- Opening bank balance reference date consistency
+
+The broader data integrity requirements define
+the intended governance framework.
+
+Not all requirements are enforced automatically
+in the current spreadsheet implementation.
 
 ## 11. Forecast Reference Rules
 
-The opening bank balance represents available liquidity at the end of a defined reference date.
+The opening bank balance represents available
+liquidity at the end of a defined reference date.
 
-Bank movements already included in that balance must not be counted again.
+Bank movements already included in that balance
+must not be counted again.
 
-Subsequent actual bank movements and expected cash movements are processed chronologically.
+Subsequent expected cash movements are processed
+chronologically.
 
-Outstanding commitments with past expected dates must be flagged for review and assigned an updated forecast date.
+Outstanding commitments with past expected cash
+dates require operational review and, where
+appropriate, an updated forecast date.
 
-Funds already collected but awaiting bank settlement are forecast separately from unpaid receivables.
+Funds already collected but awaiting bank
+settlement are forecast separately from
+unpaid receivables.
 
-## 12. Initial Implementation Scope
+## 12. Physical Data Implementation
 
-The first demonstration will use:
+The demonstration dataset is available in three
+structured CSV files.
+
+| Data File | Excel Worksheet |
+| --- | --- |
+| bank-balances.csv | Bank Balances |
+| transactions.csv | Transactions |
+| settlements.csv | Settlements |
+
+The corresponding synthetic data is incorporated
+into the executive workbook.
+
+Additional worksheets manage financial parameters,
+forecast calculations, validation and reporting.
+
+Automated CSV import and relational database
+integration are outside the current implementation.
+
+## 13. Implementation Status
+
+**Version 1.0 — Functional Proof of Concept**
+
+- Financial data structure defined
+- Transaction register implemented
+- Settlement register implemented
+- Bank balance register implemented
+- Synthetic reference dataset available
+- Financial calculation logic implemented
+- Validation controls implemented
+- Initial functional testing completed
+- Final regression testing pending
+
+## 14. Scope and Limitations
+
+The current implementation uses:
 
 - EUR as the reporting currency
 - A defined opening balance reference date
@@ -164,18 +254,34 @@ The first demonstration will use:
 - Partial and complete settlements
 - Pending bank settlements
 - Deterministic spreadsheet calculations
+- A fixed 90-day forecast horizon
 
-Multi-currency conversion, automated bank integration and advanced scenario modelling are outside the initial implementation scope.
+Multi-currency conversion, automated bank
+integration, database-backed data management
+and advanced scenario modelling remain potential
+future development opportunities.
 
-## 13. Implementation Status
+## 15. Confidentiality
 
-Proposed financial data model.
+All demonstration records are synthetic.
 
-The structure will be implemented and validated through the demonstration workbook and documented test scenarios.
+NOVA is a fictional company.
+
+No confidential corporate financial records
+are included in the demonstration dataset.
+
+## 16. Related Documentation
+
+- [System Architecture](../architecture/system-architecture.md)
+- [Business Requirements](business-requirements.md)
+- [Calculation Engine](calculation-engine.md)
+- [Testing and Validation Report](testing-validation-report.md)
+- [Synthetic Sample Data](../sample-data/README.md)
+- [Executive Working Model](../model/README.md)
 
 ---
 
-**Financial Data Architecture & Business Design:**
+**Financial Data Architecture & Business Design:**  
 Maria Grazia D'Ascanio
 
 **Development Approach:** Human-led, AI-assisted
