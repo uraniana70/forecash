@@ -53,22 +53,34 @@ The objective was to design a structured financial operations and cash flow fore
 
 ## 4. My Role and Responsibilities
 
-I led the project from business problem definition through functional validation.
+I led the project from business problem definition
+through solution design, functional implementation
+and final acceptance testing.
 
 My responsibilities included:
 
-- Identifying operational requirements.
+- Identifying and analysing operational requirements.
 - Translating business needs into functional specifications.
 - Defining financial information categories and relationships.
 - Designing transaction and settlement workflows.
 - Establishing cash flow forecasting rules.
-- Defining liquidity risk indicators.
-- Structuring the project documentation.
+- Defining liquidity risk indicators and management KPIs.
+- Designing functional acceptance criteria.
 - Guiding AI-assisted technical implementation.
-- Performing manual functional testing.
+- Performing manual functional and regression testing.
+- Investigating calculation discrepancies.
+- Coordinating corrective actions and verifying results.
 - Reviewing and refining the executive dashboard.
+- Structuring business and technical documentation.
+- Maintaining consistency between requirements,
+  implementation and validation evidence.
 
-The project reflects my ability to bridge business requirements, financial operations and technology-assisted solutions.
+My role combined business ownership, functional
+design, information governance and quality assurance.
+
+The project demonstrates my ability to translate
+operational challenges into structured, testable
+and technology-enabled business solutions.
 
 ## 5. Solution Design
 
@@ -135,23 +147,56 @@ The dashboard translates structured financial information into accessible manage
 
 ## 9. Quality Assurance and Validation
 
-Seven functional test cases were completed successfully during the development of the working model.
+Final regression testing was completed on
+December 14, 2026.
+
+Seven functional test scenarios were executed
+to verify the behaviour of the final workbook.
 
 Testing covered:
 
-- Initial data reconciliation.
-- Scenario analysis.
-- Liquidity risk monitoring.
-- Payment delay simulation.
-- Partial settlement management.
+- Baseline financial reconciliation.
+- Confirmed and estimated scenario analysis.
+- Liquidity threshold sensitivity.
+- Expected payment date adjustments.
+- Pending bank settlement date adjustments.
 - Cancelled transaction exclusion.
-- Financial data integrity controls.
+- Settlement overallocation detection.
 
-The validation process included manual verification, investigation of discrepancies and repeated test execution.
+During regression testing, a reconciliation
+reference defect was identified following
+the Executive Dashboard redesign.
 
-Detailed results are available in the [Testing & Validation Report](testing-validation-report.md).
+The affected formula was corrected and the
+validation controls were tested again.
 
-The redesigned Executive Dashboard requires separate regression and save-and-reopen verification.
+### Final Validation Results
+
+| Validation Indicator | Result |
+|---|---|
+| Functional test scenarios verified | 7/7 |
+| Baseline validation controls passed | 6/6 |
+| Baseline Dashboard indicators verified | 10/10 |
+| Reconciliation reference defect | Resolved |
+| Baseline financial data | Restored |
+| Final workbook download and reopening | Verified |
+
+The validation process demonstrates a structured
+approach to quality assurance, discrepancy
+investigation, corrective action and functional
+acceptance testing.
+
+Detailed methodology, test results and corrective
+actions are documented in the
+[Testing & Validation Report](testing-validation-report.md).
+
+The final workbook is available in the
+[Executive Model directory](../model/).
+
+Validation applies to the documented test scope
+and does not constitute production certification
+or an independent financial audit.
+
 
 ## 10. Professional Competencies Demonstrated
 
@@ -184,13 +229,38 @@ These capabilities represent potential extensions rather than currently implemen
 
 ## 12. Conclusion
 
-FORECASH demonstrates my approach to operational problem-solving: understanding business needs, structuring information, designing practical workflows and leveraging technology to support informed management decisions.
+FORECASH demonstrates my approach to operational
+problem-solving: understanding business needs,
+structuring information, designing practical
+workflows and leveraging technology to support
+informed management decisions.
 
-The project illustrates how executive support and financial administration experience can evolve into broader Business Operations, Process Improvement and technology-enabled operational responsibilities.
+The project demonstrates my ability to manage
+the functional lifecycle of a business solution,
+from requirements definition and information
+architecture to implementation oversight,
+quality assurance and final acceptance testing.
 
-It also reflects my interest in working at the intersection of business, information, processes and artificial intelligence.
+It combines professional experience in executive
+support and financial administration with
+broader capabilities in:
 
----
+- Business Operations
+- Financial Operations
+- Process Improvement
+- Information Governance
+- Executive Decision Support
+- AI-Assisted Business Transformation
+
+FORECASH represents a validated functional proof
+of concept, demonstrating how human business
+expertise and artificial intelligence can work
+together to address operational challenges.
+
+It reflects my professional focus on the
+intersection of business, information,
+processes and technology.
+
 
 **Maria Grazia D'Ascanio**
 
