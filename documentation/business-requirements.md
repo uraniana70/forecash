@@ -89,7 +89,8 @@ Without a centralised financial monitoring framework, management may face:
 
 ## 8. Success Criteria
 
-The demonstration model will be considered functionally successful when:
+The demonstration model is considered functionally
+successful when:
 
 - Transactions can be entered through a structured input layer.
 - Forecast balances update correctly when input data changes.
@@ -100,13 +101,58 @@ The demonstration model will be considered functionally successful when:
 - Management reports reconcile with the underlying transaction data.
 - Defined test scenarios produce the expected results.
 
+### Functional Acceptance Results
+
+Final regression testing was completed on
+December 14, 2026.
+
+The validation process confirmed:
+
+- Seven functional test scenarios verified
+- Correct handling of confirmed and estimated commitments
+- Correct treatment of partial and pending bank settlements
+- Forecast sensitivity to changes in expected cash dates
+- Correct exclusion of cancelled commitments
+- Detection of settlement overallocation
+- Identification and correction of a reconciliation reference defect
+- Six out of six baseline validation controls passed
+- Ten out of ten baseline Dashboard indicators verified
+
+The demonstration meets its functional acceptance
+criteria within the documented test scope and
+implementation limitations.
+
+Detailed evidence is available in the
+[Testing and Validation Report](testing-validation-report.md).
+
+Functional acceptance does not constitute production
+certification or a comprehensive financial audit.
+
 ## 9. Scope and Boundaries
 
-Forecash is designed for operational financial monitoring and management decision support.
+FORECASH is designed for operational financial
+monitoring and management decision support.
 
-It does not replace statutory accounting, tax reporting, audited financial statements or professional accounting services.
+It does not replace statutory accounting,
+tax reporting, audited financial statements
+or professional accounting services.
 
-The initial demonstration will use a spreadsheet-based implementation and entirely synthetic financial data.
+The current demonstration uses a validated
+spreadsheet-based functional proof of concept
+and entirely synthetic financial data.
+
+The implementation is limited to:
+
+- Single-currency processing (EUR)
+- Fixed 90-day forecast horizon
+- Manual data entry and updates
+- Deterministic financial calculations
+- Limited automated exception detection
+- No automated banking or accounting integration
+
+The current implementation supports operational
+analysis within its documented scope and limitations.
+
 
 ## 10. Development Methodology
 
@@ -116,9 +162,41 @@ AI-assisted development supports implementation and documentation, while human o
 
 ## 11. Requirements Status
 
-Proposed requirements baseline for the public demonstration.
+**Version 1.0 — Validated Functional Proof of Concept**
 
-Implementation and acceptance testing will be documented separately.
+- Business requirements defined
+- Functional specifications documented
+- Financial data model implemented
+- Business rules translated into deterministic calculations
+- Executive Dashboard implemented
+- Six validation controls implemented
+- Initial functional testing completed
+- Final regression testing completed
+- Seven functional test scenarios verified
+- Reconciliation reference defect identified and resolved
+- Six out of six baseline validation controls passed
+- Ten out of ten baseline Dashboard indicators verified
+
+**Final validation date:** December 14, 2026
+
+The original requirements baseline is retained
+to ensure traceability between business needs,
+functional design and implementation.
+
+The current demonstration meets its functional
+acceptance criteria within the documented test
+scope and implementation limitations.
+
+Not all original requirements are fully automated
+or implemented in the current proof of concept.
+
+Detailed implementation and validation evidence
+is available in the following documents:
+
+- [System Architecture](../architecture/system-architecture.md)
+- [Financial Data Model](financial-data-model.md)
+- [Calculation Engine](calculation-engine.md)
+- [Testing and Validation Report](testing-validation-report.md)
 
 ---
 
@@ -126,3 +204,6 @@ Implementation and acceptance testing will be documented separately.
 Maria Grazia D'Ascanio
 
 **Development Approach:** Human-led, AI-assisted
+
+- [Testing and Validation Report](testing-validation-report.md)
+
