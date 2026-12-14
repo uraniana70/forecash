@@ -130,14 +130,42 @@ for liquidity monitoring and management reporting.
 
 | Indicator | Calculation |
 | --- | --- |
-| Opening Bank Liquidity | Sum of opening bank balances |
-| Projected Closing Balance | Balance at the forecast end date |
-| Minimum Projected Balance | Lowest projected daily balance |
+| Opening Liquidity | Sum of opening bank balances |
+| Projected Closing | Balance at the forecast end date |
+| Minimum Balance | Lowest projected daily balance |
 | Days Below Zero | Number of days with negative projected liquidity |
 | Days Below Threshold | Number of days below the minimum cash threshold |
-| Outstanding Receivables | Outstanding active inflow commitments within the selected scenario |
-| Outstanding Payables | Outstanding active outflow commitments within the selected scenario |
+| Minimum Cash Threshold | Management-defined liquidity threshold |
+| Outstanding Inflows | Aggregate outstanding active inflow commitments |
+| Active Outflows | Aggregate outstanding active outflow commitments |
 | Pending Bank Settlements | Amounts awaiting effective bank settlement |
+| Model Status | Consolidated validation status |
+
+### Scenario-Dependent Forecast Indicators
+
+Projected closing liquidity, minimum balance, days below
+zero, days below threshold and the liquidity trajectory
+respond to the selected forecast scenario and applicable
+financial assumptions.
+
+### Aggregate Cash Exposure Indicators
+
+Outstanding inflows, active outflows and pending bank
+settlements provide an aggregate overview of financial
+exposure.
+
+These indicators are not filtered by the Include Estimated
+Transactions parameter.
+
+Switching to the confirmed-only scenario therefore changes
+the cash flow forecast without changing the aggregate
+Cash Exposure indicators.
+
+This distinction was verified during regression testing
+and is important for the correct interpretation of the
+Executive Dashboard.
+
+### Liquidity Risk Interpretation
 
 A negative projected balance indicates a potential
 liquidity shortfall.
@@ -223,12 +251,67 @@ The Validation worksheet provides six controls.
 | Horizon Length Mismatch | Verify consistency of the forecast period |
 | Opening Bank Date Mismatch | Verify consistency of opening balance reference dates |
 
-Validation results are summarised through a
-PASS or FAIL indicator.
+### Cash Reconciliation Logic
 
-A PASS result confirms that the implemented
-controls have passed. It does not constitute
-a comprehensive financial audit.
+```text
+Reconciliation Difference =
+Projected Closing Liquidity
+- Opening Liquidity
+- Total Forecast Inflows
++ Total Forecast Outflows
+```
+
+The expected reconciliation difference is zero.
+
+### Implemented Excel Formula
+
+```excel
+=Dashboard!F7-Dashboard!B7-SUM('Cash Flow Forecast'!C2:C91)+SUM('Cash Flow Forecast'!D2:D91)
+```
+
+The formula references the current Executive Dashboard
+layout:
+
+- Dashboard!B7: Opening Liquidity
+- Dashboard!F7: Projected Closing
+
+These references were corrected during final regression
+testing following the Executive Dashboard redesign.
+
+The corrected formula was verified under both normal
+and anomalous input conditions.
+
+### Validation Status
+
+Individual validation controls return PASS or FAIL.
+
+The Executive Dashboard provides a consolidated model
+status:
+
+- PASS: No inconsistencies detected by the implemented
+  validation controls.
+- REVIEW: Detected inconsistencies require investigation
+  before forecast results are relied upon.
+
+Validation results support human review and do not
+represent an automatic approval mechanism.
+
+A PASS result confirms that the implemented controls
+have passed. It does not constitute a comprehensive
+financial audit.
+
+### Final Validation Results
+
+All six validation controls returned PASS following
+restoration of the original synthetic baseline dataset.
+
+The corrected workbook was uploaded to GitHub,
+downloaded and reopened for final verification.
+
+Detailed test results and corrective actions are
+documented in the
+[Testing and Validation Report](testing-validation-report.md).
+
 
 ## 14. Baseline Demonstration
 
@@ -285,7 +368,7 @@ operational validation.
 
 ## 16. Implementation Status
 
-**Version 1.0 — Functional Proof of Concept**
+**Version 1.0 — Validated Functional Proof of Concept**
 
 - Deterministic calculation engine implemented
 - Outstanding commitment calculations implemented
@@ -294,9 +377,24 @@ operational validation.
 - Daily cash flow forecasting operational
 - Estimated transaction scenario control implemented
 - Liquidity risk indicators implemented
+- Aggregate Cash Exposure indicators implemented
 - Six validation controls implemented
 - Initial functional testing completed
-- Final regression testing pending
+- Final regression testing completed
+- Seven functional test scenarios verified
+- Reconciliation reference defect identified and resolved
+- Six out of six baseline validation controls passed
+- Ten out of ten baseline Dashboard indicators verified
+- Original synthetic baseline configuration restored
+- Corrected repository workbook downloaded and verified
+
+**Final validation date:** December 14, 2026
+
+The current implementation is a manually validated
+functional proof of concept within its documented
+scope and limitations.
+
+It is not a production-certified financial system.
 
 ## 17. Known Limitations
 
