@@ -73,9 +73,26 @@ Key data integrity principles include:
 - Exclusion of cancelled financial commitments
 - Reconciliation of opening and projected liquidity
 
-Initial functional testing has been completed.
-Final regression testing of the redesigned executive
-workbook remains pending.
+Final regression testing was completed on
+December 14, 2026, using the synthetic reference
+dataset and controlled variations of financial inputs.
+
+The validation process confirmed:
+
+- Seven functional test scenarios verified
+- Correct handling of partial and pending settlements
+- Correct treatment of confirmed and estimated commitments
+- Correct exclusion of cancelled commitments
+- Detection of settlement overallocation
+- Six out of six baseline validation controls passed
+- Ten out of ten baseline Dashboard indicators verified
+
+The original baseline dataset was restored
+following completion of the regression tests.
+
+Detailed validation evidence is available in the
+[Testing and Validation Report](../documentation/testing-validation-report.md).
+
 
 ## 6. Confidentiality
 
@@ -90,13 +107,23 @@ NOVA and all counterparties are fictional.
 
 ## 7. Implementation Status
 
-**Version 1.0 — Synthetic Demonstration Dataset**
+**Version 1.0 — Validated Synthetic Demonstration Dataset**
 
 - Synthetic financial records created
 - Structured CSV files available
 - Demonstration scenarios defined
 - Reference data incorporated into the Excel model
 - Initial functional testing completed
+- Final regression testing completed
+- Seven functional test scenarios verified
+- Six out of six baseline validation controls passed
+- Ten out of ten baseline Dashboard indicators verified
+- Original baseline dataset restored
+
+**Final validation date:** December 14, 2026
+
+The synthetic dataset provides the reference inputs
+for the validated FORECASH Version 1.0 workbook.
 
 ## 8. Related Documentation
 
@@ -110,5 +137,6 @@ NOVA and all counterparties are fictional.
 
 **Business Design & Data Architecture:**  
 Maria Grazia D'Ascanio
+**Development Approach:** Human-led, AI-assisted
 
 **Development Approach:** Human-led, AI-assisted
